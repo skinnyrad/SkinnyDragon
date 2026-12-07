@@ -68,7 +68,7 @@ echo
 
 echo "**** Installing EchoBlue ****"
 cd ~
-wget "https://github.com/skinnyrad/echoblue/releases/download/${ECHOBL_VER}/echoblue-${ECHOBL_VER}-linux-amd64 -O ~/Downloads/echoblue
+wget "https://github.com/skinnyrad/echoblue/releases/download/${ECHOBL_VER}/echoblue-${ECHOBL_VER}-linux-amd64" -O ~/Downloads/echoblue
 mkdir ~/echoblue
 sudo cp ~/Downloads/echoblue ~/usr/local/bin/echoblue
 
