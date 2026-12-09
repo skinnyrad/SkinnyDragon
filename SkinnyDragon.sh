@@ -70,7 +70,7 @@ echo "**** Installing EchoBlue ****"
 cd ~
 wget "https://github.com/skinnyrad/echoblue/releases/download/${ECHOBL_VER}/echoblue-${ECHOBL_VER}-linux-amd64" -O ~/Downloads/echoblue
 chmod +x ~/Downloads/echoblue
-sudo cp ~/Downloads/echoblue ~/usr/local/bin/echoblue
+sudo cp ~/Downloads/echoblue /usr/local/bin/echoblue
 
 echo "**** Installing Supertooth ****"
 cd ~
@@ -87,9 +87,8 @@ echo
 
 echo "**** Installing MapMyGo ****"
 cd ~/Downloads
-curl -fsSL https://github.com/skinnyrad/MapMyGo/releases/latest/download/mapmygo_linux_amd64.tar.gz
-sudo tar -C /usr/local/bin -xzf mapmygo_linux_amd64.tar.gz
-sudo chmod +x /usr/local/bin/mapmygo
+curl -fsSL https://github.com/skinnyrad/MapMyGo/releases/latest/download/mapmygo_linux_amd64.tar.gz | tar -xz mapmygo
+sudo cp ~/Downloads/mapmygo /usr/local/bin/mapmygo
 
 echo "**** Creating Permanent Aliases for Blue_Hydra, Blue Sonar, Red Fang, Uapfuzz, restart for Network Manager, KismetParse, and Ubersort ****"
 cd ~
@@ -135,10 +134,15 @@ chmod 744 startup.desktop
 echo
 echo "**** Downloading Desktop for Class Background ****"
 echo
-wget https://skinnyrd.com/wp-content/uploads/2023/03/DragonWallpaper1080turq.png -P ~/Pictures/
-wget https://skinnyrd.com/wp-content/uploads/2023/03/DragonWallpaper1080red.png -P ~/Pictures/
-wget https://skinnyrd.com/wp-content/uploads/2023/03/DragonWallpaper1080skeleton.png -P ~/Pictures/
-wget https://skinnyrd.com/wp-content/uploads/2023/03/DragonWallpaper1080grey.png -P ~/Pictures/
+
+base_url="https://skinnyrd.com/wp-content/uploads/2023/03"
+pic_dir="$HOME/Pictures"
+mkdir -p "$pic_dir"
+
+for c in turq red skeleton grey; do
+    wget -nc -q --show-progress -P "$pic_dir" "$base_url/DragonWallpaper1080${c}.png"
+done
+
 echo -ne "
 Choose your destiny:
 1) The Flowing Stream
@@ -147,21 +151,22 @@ Choose your destiny:
 4) The Drifting Cloud
 
 Choose a number and press ENTER:  "
-    read -r ans
-    case $ans in
+read -r ans
+
+case $ans in
     1) a='turq' ;;
     2) a='red' ;;
     3) a='skeleton' ;;
     4) a='grey' ;;
-    *)  
+    *)
         echo
         echo "Your destiny has been chosen for you."
         echo
         a='turq'
         ;;
-    esac
+esac
 
-pcmanfm-qt --set-wallpaper="/home/live/Pictures/DragonWallpaper1080${a}.png" --wallpaper-mode=stretch
+pcmanfm-qt --set-wallpaper="$pic_dir/DragonWallpaper1080${a}.png" --wallpaper-mode=stretch
 echo
 echo "Oh, really. I see. Contemplating your decision..."
 echo
