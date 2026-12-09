@@ -170,12 +170,12 @@ pcmanfm-qt --set-wallpaper="$pic_dir/DragonWallpaper1080${a}.png" --wallpaper-mo
 echo
 echo "Oh, really. I see. Contemplating your decision..."
 echo
-sleep 20
+sleep 15
 
 echo
 echo "**** A Reboot Will Occur in 10 Seconds ****"
 echo
-sleep 10
+sleep 5
 echo "5 seconds remaining..."
 sleep 5
 shutdown now
