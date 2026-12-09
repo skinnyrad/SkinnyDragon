@@ -69,7 +69,7 @@ echo
 echo "**** Installing EchoBlue ****"
 cd ~
 wget "https://github.com/skinnyrad/echoblue/releases/download/${ECHOBL_VER}/echoblue-${ECHOBL_VER}-linux-amd64" -O ~/Downloads/echoblue
-mkdir ~/echoblue
+chmod +x ~/Downloads/echoblue
 sudo cp ~/Downloads/echoblue ~/usr/local/bin/echoblue
 
 echo "**** Installing Supertooth ****"
@@ -85,16 +85,20 @@ sudo tar -C /usr/local/bin -xzf tscm-change-detection_${TSCMCD_VER}_linux_amd64.
 sudo chmod +x /usr/local/bin/tscm-change-detection || true
 echo
 
+echo "**** Installing MapMyGo ****"
+cd ~/Downloads
+curl -fsSL https://github.com/skinnyrad/MapMyGo/releases/latest/download/mapmygo_linux_amd64.tar.gz
+sudo tar -C /usr/local/bin -xzf mapmygo_linux_amd64.tar.gz
+sudo chmod +x /usr/local/bin/mapmygo
+
 echo "**** Creating Permanent Aliases for Blue_Hydra, Blue Sonar, Red Fang, Uapfuzz, restart for Network Manager, KismetParse, and Ubersort ****"
 cd ~
-echo "alias blue_hydra='sudo /opt/bluetooth/blue_hydra/bin/blue_hydra'" > .bash_aliases
 echo "alias blue_sonar='sudo ~/blue_sonar/blue_sonar'" >> .bash_aliases
 echo "alias fang='sudo ~/redfang/fang'" >> .bash_aliases
 echo "alias uapfuzz='~/uapfuzz/uapfuzz.sh'" >> .bash_aliases
 echo "alias rewifi='sudo systemctl restart NetworkManager'" >> .bash_aliases
 echo "alias KismetParse='python3 ~/UTS-Script-Shop/Kismet/KismetParse.py'" >> .bash_aliases
 echo "alias ubersort='~/UTS-Script-Shop/Ubertooth/ubersort.sh'" >> .bash_aliases
-echo "alias echoblue='~/echoblue/echoblue'" >> .bash_aliases
 echo
 
 echo "**** Downloading HackRF and Mayhem Firmware ****"
@@ -145,18 +149,10 @@ Choose your destiny:
 Choose a number and press ENTER:  "
     read -r ans
     case $ans in
-    1)
-        a='turq'
-        ;;
-    2)  
-        a='red'
-        ;;
-    3)
-        a='skeleton'
-        ;;
-    4)  
-        a='grey'
-        ;;
+    1) a='turq' ;;
+    2) a='red' ;;
+    3) a='skeleton' ;;
+    4) a='grey' ;;
     *)  
         echo
         echo "Your destiny has been chosen for you."
@@ -165,7 +161,7 @@ Choose a number and press ENTER:  "
         ;;
     esac
 
-pcmanfm-qt --set-wallpaper="/home/live/Pictures/DragonWallpaper1080$a.png" --wallpaper-mode=stretch
+pcmanfm-qt --set-wallpaper="/home/live/Pictures/DragonWallpaper1080${a}.png" --wallpaper-mode=stretch
 echo
 echo "Oh, really. I see. Contemplating your decision..."
 echo
