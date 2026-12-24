@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #Version numbers for software
-MAYHEM_VER=v2.4.0
+MAYHEM_VER=v3.0.0
 TSCMCD_VER=v1.2.0
 HACKRF_VER=2026.01.3
 ECHOBL_VER=v0.1.2
@@ -89,6 +89,12 @@ echo "**** Installing MapMyGo ****"
 cd ~/Downloads
 curl -fsSL https://github.com/skinnyrad/MapMyGo/releases/latest/download/mapmygo_linux_amd64.tar.gz | tar -xz mapmygo
 sudo cp ~/Downloads/mapmygo /usr/local/bin/mapmygo
+
+echo "**** Installing KML Viewer ****"
+cd ~/Downloads
+wget https://github.com/skinnyrad/KML-Viewer/releases/latest/download/kmlviewer_linux_amd64 -O ~/Downloads/kml-viewer
+chmod +x kml-viewer
+sudo cp ~/Downloads/kml-viewer /usr/local/bin/kml-viewer
 
 echo "**** Creating Permanent Aliases for Blue_Hydra, Blue Sonar, Red Fang, Uapfuzz, restart for Network Manager, KismetParse, and Ubersort ****"
 cd ~
