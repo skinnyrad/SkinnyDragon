@@ -29,20 +29,21 @@ mv myScripts ~
 
 echo
 echo "**** Installing Tools ****"
-sudo apt update
-sudo apt -y install bluez-tools openssh-server libbluetooth3 libbluetooth-dev build-essential cmake pkg-config libbtbb-dev libliquid-dev python3.14-venv
-
-echo
-echo "**** Installing Kismet ****"
-# Install git release of kismet
+# Kismet repo changes
 wget -O - https://www.kismetwireless.net/repos/kismet-release.gpg.key --quiet | gpg --dearmor | sudo tee /usr/share/keyrings/kismet-archive-keyring.gpg >/dev/null
 echo 'deb [signed-by=/usr/share/keyrings/kismet-archive-keyring.gpg] https://www.kismetwireless.net/repos/apt/git/resolute resolute main' | sudo tee /etc/apt/sources.list.d/kismet.list >/dev/null
+sudo apt update
+sudo apt -y install bluez-tools openssh-server libbluetooth3 libbluetooth-dev build-essential cmake pkg-config libbtbb-dev libliquid-dev python3.14-venv
+echo
+
+echo "**** Installing Kismet ****"
+# Install git release of kismet
 sudo apt update
 sudo apt install -y kismet
 sudo usermod -aG kismet $USER
 sudo usermod -aG dialout $USER
-
 echo
+
 echo "**** Installing Blue Sonar ****"
 cd ~
 git clone https://github.com/ZeroChaos-/blue_sonar
@@ -66,6 +67,7 @@ cd ~
 wget "https://github.com/skinnyrad/echoblue/releases/download/${ECHOBL_VER}/echoblue-${ECHOBL_VER}-linux-amd64" -O ~/Downloads/echoblue
 chmod +x ~/Downloads/echoblue
 sudo cp ~/Downloads/echoblue /usr/local/bin/echoblue
+echo
 
 echo "**** Installing Supertooth ****"
 cd ~
@@ -84,18 +86,21 @@ echo "**** Installing MapMyGo ****"
 cd ~/Downloads
 curl -fsSL https://github.com/skinnyrad/MapMyGo/releases/latest/download/mapmygo_linux_amd64.tar.gz | tar -xz mapmygo
 sudo cp ~/Downloads/mapmygo /usr/local/bin/mapmygo
+echo
 
 echo "**** Installing KML Viewer ****"
 cd ~/Downloads
 wget https://github.com/skinnyrad/KML-Viewer/releases/latest/download/kmlviewer_linux_amd64 -O ~/Downloads/kml-viewer
 chmod +x kml-viewer
 sudo cp ~/Downloads/kml-viewer /usr/local/bin/kml-viewer
+echo
 
 echo "**** Installing Kismet to KML ****"
 cd ~/Downloads
 wget https://github.com/skinnyrad/Kismet-to-KML/releases/latest/download/kismet_to_kml -O ~/Downloads/kismet_to_kml
 chmod +x kismet_to_kml
 sudo cp ~/Downloads/kismet_to_kml /usr/local/bin/kismet_to_kml
+echo
 
 echo "**** Creating Permanent Aliases for Blue Sonar, Uapfuzz, restart for Network Manager, KismetParse ***"
 cd ~
