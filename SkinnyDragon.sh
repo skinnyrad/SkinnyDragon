@@ -55,11 +55,6 @@ echo
 # make
 # echo
 
-echo "**** Installing UAPfuzz ****"
-cd ~
-git clone https://github.com/skinnyrad/uapfuzz
-echo
-
 echo "**** Installing UTS-Script-Show ****"
 cd ~
 git clone https://github.com/skinnyrad/UTS-Script-Shop
@@ -96,14 +91,18 @@ wget https://github.com/skinnyrad/KML-Viewer/releases/latest/download/kmlviewer_
 chmod +x kml-viewer
 sudo cp ~/Downloads/kml-viewer /usr/local/bin/kml-viewer
 
-echo "**** Creating Permanent Aliases for Blue_Hydra, Blue Sonar, Red Fang, Uapfuzz, restart for Network Manager, KismetParse, and Ubersort ****"
+echo "**** Installing Kismet to KML ****"
+cd ~/Downloads
+wget https://github.com/skinnyrad/Kismet-to-KML/releases/latest/download/kismet_to_kml -O ~/Downloads/kismet_to_kml
+chmod +x kismet_to_kml
+sudo cp ~/Downloads/kismet_to_kml /usr/local/bin/kismet_to_kml
+
+echo "**** Creating Permanent Aliases for Blue Sonar, Uapfuzz, restart for Network Manager, KismetParse ***"
 cd ~
 echo "alias blue_sonar='sudo ~/blue_sonar/blue_sonar'" >> .bash_aliases
-echo "alias fang='sudo ~/redfang/fang'" >> .bash_aliases
-echo "alias uapfuzz='~/uapfuzz/uapfuzz.sh'" >> .bash_aliases
+# echo "alias fang='sudo ~/redfang/fang'" >> .bash_aliases
 echo "alias rewifi='sudo systemctl restart NetworkManager'" >> .bash_aliases
 echo "alias KismetParse='python3 ~/UTS-Script-Shop/Kismet/KismetParse.py'" >> .bash_aliases
-echo "alias ubersort='~/UTS-Script-Shop/Ubertooth/ubersort.sh'" >> .bash_aliases
 echo
 
 echo "**** Downloading HackRF and Mayhem Firmware ****"
