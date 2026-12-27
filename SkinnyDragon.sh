@@ -96,7 +96,7 @@ echo
 
 echo "**** Installing Kismet to KML ****"
 cd ~/Downloads
-wget https://github.com/skinnyrad/Kismet-to-KML/releases/latest/download/kismet_to_kml -O ~/Downloads/kismet_to_kml
+wget https://github.com/skinnyrad/Kismet-to-KML/releases/latest/download/kismet_to_kml_linux_amd64 -O ~/Downloads/kismet_to_kml
 chmod +x kismet_to_kml
 sudo cp ~/Downloads/kismet_to_kml /usr/local/bin/kismet_to_kml
 echo
