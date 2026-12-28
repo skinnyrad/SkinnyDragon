@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
+# Allows the user to input the WiFi Country Code for this session.
+# Asks if a password will be needed for an SSH session and allows the user to enter the password.
+# Turns off power management on the USB ports
+
 # Check current regulatory domain
 current_reg=$(sudo iw reg get 2>/dev/null | awk '/country / {print $2; exit}' | cut -d':' -f1)
 
@@ -54,3 +58,6 @@ case "$answer" in
     exit 1
     ;;
 esac
+
+# Turn off all power management on the USB ports
+for f in /sys/bus/usb/devices/*/power/control; do echo on | sudo tee "$f" > /dev/null; done
