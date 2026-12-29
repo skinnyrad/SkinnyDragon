@@ -23,7 +23,6 @@ echo "Press ENTER to continue or Ctrl-C to exit:"
 
 read key
 echo
-pic_dir="$HOME/Pictures"
 
 echo "**** Moving Scripts Into Place ****"
 cd ~/SkinnyDragon
@@ -147,6 +146,7 @@ echo "**** Downloading Desktop for Class Background ****"
 echo
 
 base_url="https://skinnyrd.com/wp-content/uploads/2023/03"
+pic_dir="$HOME/Pictures"
 mkdir -p "$pic_dir"
 
 for c in turq red skeleton grey; do
