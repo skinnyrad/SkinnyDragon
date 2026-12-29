@@ -26,21 +26,13 @@ cd SkinnyDragon
 - [TSCM Change Detection Software](https://github.com/skinnyrad/TSCM-Change-Detection)
 - [Supertooth](https://github.com/daltoncox/supertooth)
 
-## Patches
-Launching HackRF Spectrum Analyzer from the menu causes issues in Dragon OS. This is patched by making the HackRF Spectrum Analyzer menu item to take you to the program location in the terminal where the program can be run directly.
-
 ## Aliases and Added Programs
 Blue Hydra, Blue Sonar, Red Fang have been aliased so that you do not need to use sudo to run. Just type the base command and press enter.
 
 Full Alias List:
-- blue_hydra='sudo /opt/bluetooth/blue_hydra/bin/blue_hydra'
 - blue_sonar='sudo ~/blue_sonar/blue_sonar'
-- fang='sudo ~/redfang/fang'
-- uapfuzz='~/uapfuzz/uapfuzz.sh'
 - rewifi='sudo systemctl restart NetworkManager'
 - KismetParse='python3 ~/UTS-Script-Shop/Kismet/KismetParse.py'
-- ubersort='~/UTS-Script-Shop/Ubertooth/ubersort.sh'
-- echoblue='~/echoblue/echoblue.sh'
 
 Added Program in bin:
 - tscm-change-detection
