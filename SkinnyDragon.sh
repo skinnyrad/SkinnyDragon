@@ -23,9 +23,7 @@ echo "Press ENTER to continue or Ctrl-C to exit:"
 
 read key
 echo
-echo $HOME
 pic_dir="$HOME/Pictures"
-sleep 5
 
 echo "**** Moving Scripts Into Place ****"
 cd ~/SkinnyDragon
@@ -185,7 +183,7 @@ echo
 sleep 5
 
 echo
-echo "**** A Reboot Will Occur in 10 Seconds ****"
+echo "**** A Shutdown Will Occur in 10 Seconds ****"
 echo
 sleep 5
 echo "5 seconds remaining..."
