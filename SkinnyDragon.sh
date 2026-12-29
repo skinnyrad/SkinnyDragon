@@ -23,6 +23,10 @@ echo "Press ENTER to continue or Ctrl-C to exit:"
 
 read key
 echo
+echo $HOME
+pic_dir="$HOME/Pictures"
+sleep 5
+
 echo "**** Moving Scripts Into Place ****"
 cd ~/SkinnyDragon
 mv myScripts ~
@@ -145,7 +149,6 @@ echo "**** Downloading Desktop for Class Background ****"
 echo
 
 base_url="https://skinnyrd.com/wp-content/uploads/2023/03"
-pic_dir="$HOME/Pictures"
 mkdir -p "$pic_dir"
 
 for c in turq red skeleton grey; do
@@ -179,7 +182,7 @@ pcmanfm-qt --set-wallpaper="$pic_dir/DragonWallpaper1080${a}.png" --wallpaper-mo
 echo
 echo "Oh, really. I see. Contemplating your decision..."
 echo
-sleep 15
+sleep 5
 
 echo
 echo "**** A Reboot Will Occur in 10 Seconds ****"
